@@ -1,5 +1,5 @@
-## BVS: per-scenario GS vs TGS and normalised plots (legend in bvs_legend.png). Ising: all discrepancies (linear and log-log), one panel per eps,
-## with the legend saved separately. All figures are PNG.
+## BVS: per-scenario GS vs TGS and normalised plots (legend in bvs_legend.pdf). Ising: all discrepancies (linear and log-log), one panel per eps,
+## with the legend saved separately. All figures are PDF.
 ## Run from the repository root:  Rscript plot_all.R
 
 library(ggplot2)
@@ -14,8 +14,8 @@ theme_set(theme_bw(base_size = 11) +
                   panel.grid.minor = element_blank(),
                   strip.background = element_blank()))
 
-save_png <- function(file, plot, width, height) {
-  ggsave(file, plot, width = width, height = height, dpi = 300, bg = "white")
+save_pdf <- function(file, plot, width, height) {
+  ggsave(file, plot, width = width, height = height, device = "pdf", bg = "white")
 }
 
 bvs_metrics <- c("GKSD", "RF-GKSD", "Linear GSD", "Lin + pairwise GSD", "TV distance", "PIP distance")
@@ -48,7 +48,7 @@ for (f in bvs_files) {
     scale_colour_manual(values = c(GS = "blue", TGS = "red")) +
     labs(x = expression("Cost (GS steps; TGS: " * italic(n) %*% italic(p) * ")"),
          y = NULL, colour = NULL, shape = NULL)
-  save_png(file.path(bvs_dir, paste0("bvs_scenario_", s, "_gs_vs_tgs.png")), p1, width = 10, height = 6)
+  save_pdf(file.path(bvs_dir, paste0("bvs_scenario_", s, "_gs_vs_tgs.pdf")), p1, width = 10, height = 6)
 
   p2 <- long |>
     group_by(Sampler, Metric) |>
@@ -65,7 +65,7 @@ for (f in bvs_files) {
     labs(x = expression("Number of samples " * italic(n)), y = "Metric / its maximum") +
     theme_bw(base_size = 14) +
     theme(legend.position = "none", panel.grid.minor = element_blank(), strip.background = element_blank())
-  save_png(file.path(bvs_dir, paste0("bvs_scenario_", s, "_normalised.png")), p2, width = 8.6, height = 3.2)
+  save_pdf(file.path(bvs_dir, paste0("bvs_scenario_", s, "_normalised.pdf")), p2, width = 8.6, height = 3.2)
 
   cat("BVS scenario", s, "plotted\n")
 }
@@ -82,7 +82,7 @@ if (length(bvs_files) > 0) {
     guides(colour = guide_legend(ncol = 1), shape = guide_legend(ncol = 1), linetype = guide_legend(ncol = 1))
   g <- ggplotGrob(bvs_leg_plot)
   leg_b <- g$grobs[[grep("^guide-box", sapply(g$grobs, function(x) x$name))[1]]]
-  png(file.path(bvs_dir, "bvs_legend.png"), width = 2.1, height = 1.75, units = "in", res = 300, bg = "white")
+  pdf(file.path(bvs_dir, "bvs_legend.pdf"), width = 2.1, height = 1.75, bg = "white")
   grid::grid.newpage()
   grid::grid.draw(leg_b)
   invisible(dev.off())
@@ -139,9 +139,9 @@ for (nt in sort(unique(ising$n_tot))) {
     labs(x = expression("Sample size " * italic(n)), y = "Diagnostic / its maximum") +
     theme(legend.position = "none")
 
-  save_png(file.path(ising_dir, paste0("ising_all_discrepancies_log_n_tot_", nt, ".png")),
+  save_pdf(file.path(ising_dir, paste0("ising_all_discrepancies_log_n_tot_", nt, ".pdf")),
            p_log, width = 4 * length(eps_levels), height = 3.6)
-  save_png(file.path(ising_dir, paste0("ising_all_discrepancies_linear_n_tot_", nt, ".png")),
+  save_pdf(file.path(ising_dir, paste0("ising_all_discrepancies_linear_n_tot_", nt, ".pdf")),
            p_lin, width = 4 * length(eps_levels), height = 3.6)
   cat("Ising n_tot =", nt, "plotted\n")
 }
@@ -155,7 +155,7 @@ leg_plot <- ggplot(ising |> pivot_longer(all_of(diag_cols), names_to = "Diagnost
   guides(colour = guide_legend(nrow = 1), shape = guide_legend(nrow = 1))
 g <- ggplotGrob(leg_plot)
 leg <- g$grobs[[grep("^guide-box", sapply(g$grobs, function(x) x$name))[1]]]
-png(file.path(ising_dir, "ising_legend.png"), width = 6, height = 0.45, units = "in", res = 300, bg = "white")
+pdf(file.path(ising_dir, "ising_legend.pdf"), width = 6, height = 0.45, bg = "white")
 grid::grid.newpage()
 grid::grid.draw(leg)
 invisible(dev.off())
@@ -165,7 +165,7 @@ leg_plot_v <- leg_plot +
   guides(colour = guide_legend(ncol = 1), shape = guide_legend(ncol = 1))
 g <- ggplotGrob(leg_plot_v)
 leg_v <- g$grobs[[grep("^guide-box", sapply(g$grobs, function(x) x$name))[1]]]
-png(file.path(ising_dir, "ising_legend_vertical.png"), width = 1.15, height = 1.55, units = "in", res = 300, bg = "white")
+pdf(file.path(ising_dir, "ising_legend_vertical.pdf"), width = 1.15, height = 1.55, bg = "white")
 grid::grid.newpage()
 grid::grid.draw(leg_v)
 invisible(dev.off())
