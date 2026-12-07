@@ -1,0 +1,17 @@
+#!/bin/bash
+
+#PBS -N ising1d
+#PBS -l mem=16gb
+#PBS -l walltime=48:00:00
+#PBS -l ncpus=1
+#PBS -j oe
+
+module load GCC/13.3.0
+module load R/4.4.2
+
+cd /mnt/hpccs01/home/srinivns/gibbs-stein-discrepancy
+
+n_tot=10000
+eps=-1
+
+Rscript experiments/ising/ising_exp.R "$n_tot" "$eps"

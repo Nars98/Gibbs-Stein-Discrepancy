@@ -1,0 +1,20 @@
+Warning message:
+package 'ggplot2' was built under R version 4.4.3 
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+BVS scenario 1 plotted
+BVS scenario 2 plotted
+BVS scenario 3 plotted
+Error in grDevices::pdf(file = filename, ..., version = version) : 
+  cannot open file 'experiments/ising/results/ising_all_discrepancies_log_n_tot_500.pdf'
+Calls: ggsave -> dev -> <Anonymous>
+Execution halted

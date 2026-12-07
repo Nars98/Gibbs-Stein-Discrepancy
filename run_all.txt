@@ -1,0 +1,19 @@
+#!/bin/bash
+# Runs BVS (scenarios 1-3), Ising (eps = 0, -1, -3) and plot_all.R. From the repository root: bash run_all.txt
+
+set -e
+cd "$(dirname "$0")"
+mkdir -p logs
+
+for s in 1 2 3; do
+  echo "BVS scenario $s"
+  Rscript experiments/bvs/bvs_final.R "$s" > "logs/bvs_scenario_$s.log" 2>&1
+done
+
+n_tot=10000
+for eps in 0 -1 -3; do
+  echo "Ising eps = $eps"
+  Rscript experiments/ising/ising_exp.R "$n_tot" "$eps" > "logs/ising_eps_${eps}_n_tot_${n_tot}.log" 2>&1
+done
+
+Rscript plot_all.R

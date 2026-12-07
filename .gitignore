@@ -1,0 +1,8 @@
+.Rhistory
+.RData
+.Rproj.user/
+Rplots.pdf
+*.o[0-9]*
+*.png
+*.pdf
+!docs/**/*.pdf
